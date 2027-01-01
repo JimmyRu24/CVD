@@ -1,0 +1,51 @@
+[build-system]
+requires = ["uv_build==0.11.7"]
+build-backend = "uv_build"
+
+[project]
+name = "cvd"
+version = "1.0.0-rc.8"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+description = "Console Video Downloader for Windows"
+readme = "README.md"
+requires-python = ">=3.11,<4"
+dependencies = [
+    "dnspython==2.9.2",
+    "platformdirs>=4.5,<6",
+    "textual>=8,<10",
+    "yt-dlp[default]==2026.12.12",
+]
+
+[project.scripts]
+cvd = "cvd.cli:main"
+
+[dependency-groups]
+build = ["pyinstaller==6.22.3; python_version == '3.14' and sys_platform == 'win32'"]
+dev = [
+    "trustme==1.2.1",
+    "mypy>=1.19,<3",
+    "pytest>=9,<10",
+    "ruff>=0.15,<1",
+]
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib", "--strict-config", "--strict-markers"]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+extend-exclude = ["work", "outputs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF", "ASYNC", "PIE", "PTH"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src", "tests", "tools"]
+strict = true
+warn_unreachable = true
+show_error_codes = true

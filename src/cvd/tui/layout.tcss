@@ -1,0 +1,189 @@
+Page {
+    align: center middle;
+    background: ansi_default;
+    color: ansi_default;
+    overflow: hidden hidden;
+}
+
+#frame {
+    width: 100%;
+    height: 100%;
+    padding: 2 0;
+}
+
+TitleLine, Divider, Shortcuts {
+    width: 100%;
+    height: 1;
+}
+
+TitleLine, Shortcuts, Divider { padding: 0 3; }
+#upper { margin-top: 1; }
+#lower { margin-bottom: 1; }
+
+#body { layout: horizontal; align: center middle; }
+
+LogoArea, Menu, Information, QueuePanel {
+    width: 1fr;
+    height: 1fr;
+    content-align: left middle;
+    overflow: hidden hidden;
+}
+
+LogoArea { content-align: center middle; }
+Information, QueuePanel { padding: 0 2; }
+
+Page.narrow #body { layout: vertical; }
+Page.narrow Menu, Page.narrow Information, Page.narrow QueuePanel { width: 100%; padding-left: 0; }
+Page.narrow Information { text-align: center; }
+Page.narrow #frame { padding: 1 2; }
+
+Page.short #frame { padding: 1 2; }
+Page.short #upper, Page.short #lower { margin: 0; }
+
+Page.compact #frame { padding: 0 1; }
+Page.compact Divider { display: none; }
+Page.slim #frame { padding-left: 1; padding-right: 1; }
+
+#minimum {
+    display: none;
+    width: 100%;
+    height: 100%;
+    content-align: center middle;
+    text-align: center;
+}
+
+Page.tiny #frame { display: none; }
+Page.tiny #minimum { display: block; }
+Page.black, Page.dark { background: #000000; color: #D4D4D4; }
+Page.narrow TitleLine, Page.narrow Shortcuts, Page.narrow Divider { padding: 0; }
+Page.solo LogoArea { display: none; }
+Page.solo Menu, Page.solo QueuePanel, Page.solo HistoryPanel { width: 100%; }
+Page.solo SettingsPanel, Page.solo DownloadPanel, Page.solo ConversionPanel, Page.solo Information {
+    width: 100%;
+    max-width: 60;
+    padding: 0;
+}
+Page.solo Information, Page.solo QueuePanel, Page.solo HistoryBody { content-align: center middle; }
+
+SettingsPanel {
+    width: 1fr;
+    height: 1fr;
+    padding: 0 2;
+    overflow: hidden hidden;
+    align: center middle;
+}
+
+Page.narrow SettingsPanel { width: 100%; padding-left: 0; }
+
+Choices {
+    width: 100%;
+    height: 1fr;
+    content-align: left middle;
+    overflow: hidden hidden;
+}
+
+SettingsPanel.manual Choices { height: 3; }
+SettingsPanel Input, SettingsPanel Input:focus {
+    display: none;
+    height: 1;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: ansi_default;
+    text-style: bold;
+}
+Page.black SettingsPanel Input { color: #FFFFFF; }
+SettingsPanel.manual Input { display: block; }
+SettingsPanel Input > .input--cursor { text-style: reverse; color: ansi_default; background: transparent; }
+
+DownloadPanel {
+    width: 1fr;
+    height: 1fr;
+    padding: 0 2;
+    overflow: hidden hidden;
+    align: center middle;
+}
+Page.narrow DownloadPanel { width: 100%; padding-left: 0; }
+DownloadBody {
+    width: 100%;
+    height: 1fr;
+    content-align: left middle;
+    overflow: hidden hidden;
+}
+DownloadPanel.editing DownloadBody, #edit-area { display: none; }
+DownloadPanel.editing #edit-area { display: block; }
+#edit-area { max-width: 46; height: 4; overflow: hidden hidden; }
+#link-row { height: 1; margin-top: 1; }
+#marker { width: 2; height: 1; text-style: bold; }
+#instruction, #entry-note { height: 1; }
+Link, Link:focus {
+    height: 1;
+    width: 1fr;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: ansi_default;
+    text-style: bold;
+}
+Page.black Link { color: #FFFFFF; }
+Link > .input--cursor, Link > .input--selection { text-style: reverse; color: ansi_default; background: transparent; }
+
+ConversionPanel {
+    width: 1fr;
+    height: 1fr;
+    padding: 0 2;
+    overflow: hidden hidden;
+    align: center middle;
+}
+Page.narrow ConversionPanel { width: 100%; padding-left: 0; }
+ConversionBody {
+    width: 100%;
+    height: 1fr;
+    content-align: left middle;
+    overflow: hidden hidden;
+}
+ConversionPanel.manual ConversionBody { height: 1; }
+PathInput, PathInput:focus {
+    display: none;
+    height: 1;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: ansi_default;
+    text-style: bold;
+}
+Page.black PathInput { color: #FFFFFF; }
+ConversionPanel.manual PathInput { display: block; }
+PathInput > .input--cursor { text-style: reverse; color: ansi_default; background: transparent; }
+
+HistoryPanel {
+    width: 1fr;
+    height: 1fr;
+    padding: 0 2;
+    overflow: hidden hidden;
+    align: center middle;
+}
+Page.narrow HistoryPanel { width: 100%; padding-left: 0; }
+HistoryBody {
+    width: 100%;
+    height: 1fr;
+    content-align: left middle;
+    overflow: hidden hidden;
+}
+HistoryPanel Input, HistoryPanel Input:focus {
+    display: none;
+    height: 1;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: ansi_default;
+    text-style: bold;
+}
+Page.black HistoryPanel Input { color: #FFFFFF; }
+HistoryPanel.searching HistoryBody { content-align: left top; }
+HistoryPanel.searching Input { display: block; margin-bottom: 1; }
+Page.compact HistoryPanel.searching Input { margin-bottom: 0; }
+HistoryPanel Input > .input--cursor { text-style: reverse; color: ansi_default; background: transparent; }
